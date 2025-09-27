@@ -1,0 +1,21 @@
+class User {
+  int? id;
+  String name;
+  String email;
+  String? role;
+
+  User({this.id, required this.name, required this.email, this.role});
+
+  factory User.fromJson(Map<String, dynamic> json) {
+    return User(
+      id: json['id'],
+      name: json['name'],
+      email: json['email'],
+      role: json['role'] ?? '',
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {'name': name, 'email': email, 'role': role};
+  }
+}
